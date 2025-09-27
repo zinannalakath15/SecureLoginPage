@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Post</title>
+</head>
+<body>
+    <h1>My Blog Post</h1>
+    <p>This is a simple blog post. Feel free to leave a comment below!</p>
+    <h2>Comments</h2>
+    <form action="/add_comment" method="POST">
+        <label for="comment">Add a Comment:</label><br>
+        <textarea name="comment" id="comment" rows="4" cols="50" required></textarea><br><br>
+        <button type="submit">Submit Comment</button>
+    </form>
+    <h3>All Comments:</h3>
+    {% for comment in comments %}
+    <div>
+        <p>{{ comment |safe }}</p> <!-- XSS Vulnerability -->
+    </div>
+    {% endfor %}
+</body>
+</html>
